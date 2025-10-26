@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coaching Intake Form</title>
+<style>
+  body {
+    font-family: "Segoe UI", Roboto, sans-serif;
+    background: #f3f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .form-box {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    max-width: 450px;
+    width: 100%;
+  }
+  input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-top: 6px;
+    margin-bottom: 14px;
+    font-size: 15px;
+  }
+  button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover { background: #1d4ed8; }
+</style>
+<script>
+async function handleSubmit(e) {
+  e.preventDefault();
+
+  const formData = {
+    goals: document.getElementById("goals").value,
+    frequency: document.getElementById("frequency").value,
+    trainingType: document.getElementById("trainingType").value,
+    calorieTracking: document.querySelector('input[name="calorieTracking"]:checked')?.value || "",
+  };
+
+  const scriptURL = "YOUR_GOOGLE_APPS_SCRIPT_URL"; // Paste your Web App URL
+
+  try {
+    await fetch(scriptURL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData),
+    });
+
+    document.getElementById("formContainer").innerHTML = `
+      <div style="text-align:center; padding:40px;">
+        <h2>✅ Thank you for your submission!</h2>
+        <p>I’ll be in touch soon 💪</p>
+      </div>`;
+  } catch (error) {
+    alert("Something went wrong. Please try again.");
+  }
+}
+</script>
+</head>
+<body>
+<div id="formContainer" class="form-box">
+<h1 style="text-align:center; color:#2563eb;">Coaching Intake Form</h1>
+<form onsubmit="handleSubmit(event)">
+  <label>What would you like out of me as a coach?</label>
+  <textarea id="goals" required></textarea>
+
+  <label>How many times can you train a week?</label>
+  <input type="number" id="frequency" min="1" max="14" required />
+
+  <label>What training do you enjoy most?</label>
+  <select id="trainingType" required>
+    <option value="">Select one</option>
+    <option value="Weights">Weights</option>
+    <option value="Cardio">Cardio</option>
+    <option value="Bootcamps">Bootcamps</option>
+    <option value="Mix">A mix of all</option>
+  </select>
+
+  <label>Do you currently track your calories?</label><br>
+  <label><input type="radio" name="calorieTracking" value="Yes" required /> Yes</label>
+  <label><input type="radio" name="calorieTracking" value="No" /> No</label>
+
+  <button type="submit">Submit</button>
+</form>
+</div>
+</body>
+</html>
